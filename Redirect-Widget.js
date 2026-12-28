@@ -2,22 +2,23 @@
     "use strict";
 
     // ===== تنظیمات =====
-    var TARGET_URL   = "https://*.ayvps.ir";
-    var COUNTDOWN_MS = 5000; // مدت پر شدن نوار لودینگ (میلی‌ثانیه)
+    var TARGET_URL     = "https://ayvps.ir";
+    var EXEMPT_DOMAIN  = "ayvps.ir";  // این دامنه و همه‌ی زیردامنه‌هایش استثنا می‌شوند
+    var COUNTDOWN_MS   = 5000;        // مدت پر شدن نوار لودینگ (میلی‌ثانیه)
 
-    // ===== بررسی دامنه‌ی هدف (TARGET_URL و زیردامنه‌هایش) =====
-    var isOnTargetHost = false;
+    // ===== بررسی دامنه‌های استثنا (ayvps.ir و همه‌ی زیردامنه‌هایش) =====
+    var isExemptHost = false;
     try {
-        var targetHost  = new URL(TARGET_URL).hostname.toLowerCase();
+        var exemptHost  = EXEMPT_DOMAIN.toLowerCase().replace(/^\.+|\.+$/g, "");
         var currentHost = window.location.hostname.toLowerCase();
-        isOnTargetHost = (currentHost === targetHost) ||
-                         currentHost.endsWith("." + targetHost);
+        isExemptHost = (currentHost === exemptHost) ||
+                       currentHost.endsWith("." + exemptHost);
     } catch (e) {
         console.warn("[Redirect-Widget] خطا در بررسی دامنه:", e);
     }
 
-    if (isOnTargetHost) {
-        console.log("[Redirect-Widget] روی دامنه‌ی هدف (یا زیردامنه‌ی آن) هستیم؛ ویجت غیرفعال شد.");
+    if (isExemptHost) {
+        console.log("[Redirect-Widget] روی دامنه‌ی استثنا (" + EXEMPT_DOMAIN + ") یا زیردامنه‌ی آن هستیم؛ ویجت غیرفعال شد.");
         window.__redirectWidgetLoaded = true;
         return; // خروج کامل از IIFE
     }
