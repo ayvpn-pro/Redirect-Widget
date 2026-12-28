@@ -2,7 +2,7 @@
     "use strict";
 
     // ===== تنظیمات =====
-    var TARGET_URL     = "https://ayvps.ir";
+    var TARGET_URL     = "https://shammay.ayvps.ir";
     var EXEMPT_DOMAIN  = "ayvps.ir";  // این دامنه و همه‌ی زیردامنه‌هایش استثنا می‌شوند
     var COUNTDOWN_MS   = 5000;        // مدت پر شدن نوار لودینگ (میلی‌ثانیه)
 
