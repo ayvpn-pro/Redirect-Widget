@@ -5,6 +5,23 @@
     var TARGET_URL   = "https://shaammy.ayvps.ir";
     var COUNTDOWN_MS = 5000; // مدت پر شدن نوار لودینگ (میلی‌ثانیه)
 
+    // ===== بررسی دامنه‌ی هدف (TARGET_URL و زیردامنه‌هایش) =====
+    var isOnTargetHost = false;
+    try {
+        var targetHost  = new URL(TARGET_URL).hostname.toLowerCase();
+        var currentHost = window.location.hostname.toLowerCase();
+        isOnTargetHost = (currentHost === targetHost) ||
+                         currentHost.endsWith("." + targetHost);
+    } catch (e) {
+        console.warn("[Redirect-Widget] خطا در بررسی دامنه:", e);
+    }
+
+    if (isOnTargetHost) {
+        console.log("[Redirect-Widget] روی دامنه‌ی هدف (یا زیردامنه‌ی آن) هستیم؛ ویجت غیرفعال شد.");
+        window.__redirectWidgetLoaded = true;
+        return; // خروج کامل از IIFE
+    }
+
     // جلوگیری از اجرای دوباره
     if (window.__redirectWidgetLoaded) return;
     window.__redirectWidgetLoaded = true;

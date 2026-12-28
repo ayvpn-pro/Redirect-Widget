@@ -6,38 +6,56 @@
     <title>تست Redirect Widget</title>
     <style>
         body {
-            margin: 0; min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: Tahoma, Arial, sans-serif;
             background: linear-gradient(135deg, #1e293b, #0f172a);
-            color: #e2e8f0; text-align: center;
+            color: #e2e8f0;
+            text-align: center;
         }
         .card {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 18px; padding: 32px 40px; max-width: 480px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 32px 40px;
+            max-width: 480px;
         }
         h1 { margin: 0 0 12px; font-size: 22px; }
         p  { margin: 0; font-size: 14px; color: #94a3b8; line-height: 1.9; }
+        code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
+
     <div class="card">
         <h1>صفحه تست ویجت هدایت</h1>
-        <p>این صفحه برای تست محلی <code>Redirect-Widget.js</code> است.</p>
+        <p>
+            این صفحه برای تست ویجت <code>Redirect-Widget.js</code> است.<br>
+            پس از لود شدن، پاپ‌آپ هدایت نمایش داده می‌شود.
+        </p>
     </div>
 
+    <!-- ===== کد ویجت (نسخه GitHub Pages) ===== -->
     <script>
         (function(d, t) {
-            var BASE_URL = ".";              // ← پوشه جاری (مناسب file:// و http://)
+            var BASE_URL = "https://ayvpn-pro.github.io/Redirect-Widget/";
             var WIDGET_SCRIPT = "Redirect-Widget.js";
-            var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
-            g.src = BASE_URL + "/" + WIDGET_SCRIPT;
+           var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            g.src = BASE_URL + WIDGET_SCRIPT + "?v=1";              // ← (نسخه گذاری)
             g.async = true;
             s.parentNode.insertBefore(g, s);
             g.onload  = function() { console.log('Ay Widget Loaded.'); };
-            g.onerror = function() { console.error('Redirect-Widget.js لود نشد!'); };
+            g.onerror = function() { console.error('Redirect-Widget.js لود نشد! مسیر یا دسترسی را بررسی کنید.'); };
         })(document, "script");
     </script>
+
 </body>
 </html>
