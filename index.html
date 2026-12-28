@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست Redirect Widget</title>
+    <style>
+        body {
+            margin: 0; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #e2e8f0; text-align: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px; padding: 32px 40px; max-width: 480px;
+        }
+        h1 { margin: 0 0 12px; font-size: 22px; }
+        p  { margin: 0; font-size: 14px; color: #94a3b8; line-height: 1.9; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>صفحه تست ویجت هدایت</h1>
+        <p>این صفحه برای تست محلی <code>Redirect-Widget.js</code> است.</p>
+    </div>
+
+    <script>
+        (function(d, t) {
+            var BASE_URL = ".";              // ← پوشه جاری (مناسب file:// و http://)
+            var WIDGET_SCRIPT = "Redirect-Widget.js";
+            var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            g.src = BASE_URL + "/" + WIDGET_SCRIPT;
+            g.async = true;
+            s.parentNode.insertBefore(g, s);
+            g.onload  = function() { console.log('Ay Widget Loaded.'); };
+            g.onerror = function() { console.error('Redirect-Widget.js لود نشد!'); };
+        })(document, "script");
+    </script>
+</body>
+</html>
