@@ -2,7 +2,7 @@
     "use strict";
 
     // ===== تنظیمات =====
-    var TARGET_URL   = "https://shaammy.ayvps.ir";
+    var TARGET_URL   = "https://ayvps.ir";
     var COUNTDOWN_MS = 5000; // مدت پر شدن نوار لودینگ (میلی‌ثانیه)
 
     // ===== بررسی دامنه‌ی هدف (TARGET_URL و زیردامنه‌هایش) =====
